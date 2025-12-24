@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil - Botola Pro{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">⚽ BOTOLA PRO INWI ⚽</h1>
+    <p style="text-align: center; font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 3rem;">
+        Système de Gestion du Championnat Marocain de Football
+    </p>
+</div>
+
+<!-- Statistiques globales -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">⚽</div>
+        <div class="stat-value">{{ stats.nb_equipes }}</div>
+        <div class="stat-label">Équipes</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon">🎮</div>
+        <div class="stat-value">{{ stats.nb_matchs }}</div>
+        <div class="stat-label">Matchs</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon">👨‍⚖️</div>
+        <div class="stat-value">{{ stats.nb_arbitres }}</div>
+        <div class="stat-label">Arbitres</div>
+    </div>
+</div>
+
+<!-- Carte de bienvenue -->
+<div class="card" style="max-width: 900px; margin: 0 auto;">
+    <div style="text-align: center; padding: 2rem;">
+        <h2 style="color: var(--primary-purple-light); margin-bottom: 1.5rem; font-size: 2rem;">
+            Bienvenue dans le système de gestion Botola Pro
+        </h2>
+        
+        <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 2rem;">
+            Cette plateforme vous permet de gérer l'intégralité du championnat marocain de football professionnel. 
+            Gérez les équipes, les joueurs, programmez et suivez les matchs, consultez le classement en temps réel, 
+            et administrez le staff technique et arbitral.
+        </p>
+        
+        <div class="cards-grid" style="margin-top: 2rem;">
+            <div class="card" style="text-align: center; padding: 1.5rem;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">⚽</div>
+                <h3 style="color: var(--primary-purple-light); margin-bottom: 0.5rem;">Gestion des Équipes</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Créez et gérez les équipes participantes
+                </p>
+                <a href="{{ url_for('equipes') }}" class="btn btn-primary btn-sm">Accéder</a>
+            </div>
+            
+            <div class="card" style="text-align: center; padding: 1.5rem;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">👤</div>
+                <h3 style="color: var(--primary-purple-light); margin-bottom: 0.5rem;">Gestion des Joueurs</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Ajoutez des joueurs et suivez leurs statistiques
+                </p>
+                <a href="{{ url_for('joueurs') }}" class="btn btn-primary btn-sm">Accéder</a>
+            </div>
+            
+            <div class="card" style="text-align: center; padding: 1.5rem;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎮</div>
+                <h3 style="color: var(--primary-purple-light); margin-bottom: 0.5rem;">Gestion des Matchs</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Programmez et gérez les rencontres
+                </p>
+                <a href="{{ url_for('matchs') }}" class="btn btn-primary btn-sm">Accéder</a>
+            </div>
+            
+            <div class="card" style="text-align: center; padding: 1.5rem;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🏆</div>
+                <h3 style="color: var(--primary-purple-light); margin-bottom: 0.5rem;">Classement</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Consultez le classement général en temps réel
+                </p>
+                <a href="{{ url_for('classement') }}" class="btn btn-primary btn-sm">Accéder</a>
+            </div>
+            
+            <div class="card" style="text-align: center; padding: 1.5rem;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">👔</div>
+                <h3 style="color: var(--primary-purple-light); margin-bottom: 0.5rem;">Gestion du Staff</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Gérez arbitres, entraîneurs et présidents
+                </p>
+                <a href="{{ url_for('staff') }}" class="btn btn-primary btn-sm">Accéder</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Informations supplémentaires -->
+<div style="margin-top: 3rem; text-align: center; padding: 2rem; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid rgba(139, 44, 255, 0.2);">
+    <h3 style="color: var(--primary-purple-light); margin-bottom: 1rem;">À propos</h3>
+    <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto; line-height: 1.7;">
+        Application web de gestion professionnelle pour la Botola Pro Inwi, développée avec Flask et des technologies modernes. 
+        Interface intuitive, design élégant, et fonctionnalités complètes pour une gestion optimale du championnat.
+    </p>
+    <p style="color: var(--text-muted); margin-top: 1rem; font-size: 0.9rem;">
+        Version 1.0 • Édition Mauve • © 2024
+    </p>
+</div>
+{% endblock %}

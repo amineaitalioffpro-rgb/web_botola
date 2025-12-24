@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}Gestion des Joueurs - Botola Pro{% endblock %}
+
+{% block content %}
+<h1 class="page-title">👤 Gestion des Joueurs</h1>
+
+<!-- Sélection d'équipe -->
+<div class="card mb-4">
+    <h2 class="section-title">Sélectionner une équipe</h2>
+
+    <div class="d-flex gap-2">
+        <select id="select-equipe" class="form-control" style="flex: 1;">
+            <option value="">-- Choisir une équipe --</option>
+            {% for equipe in equipes %}
+            <option value="{{ equipe.id }}">{{ equipe.nom }}</option>
+            {% endfor %}
+        </select>
+
+        <button onclick="loadJoueurs()" class="btn btn-primary">
+            📋 Charger les joueurs
+        </button>
+
+        <button onclick="toggleModal('add-joueur-modal', true)" class="btn btn-success">
+            ➕ Ajouter un joueur
+        </button>
+    </div>
+</div>
+
+<!-- Liste des joueurs -->
+<div class="card">
+    <!-- TITRE + BARRE DE RECHERCHE -->
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h2 class="section-title mb-0">Liste des joueurs</h2>
+
+        <div class="d-flex gap-2">
+            <input
+                type="text"
+                id="search-joueur"
+                class="form-control"
+                placeholder="🔍 Nom ou prénom"
+                onkeyup="filterJoueurs()"
+                style="max-width:200px"
+            >
+
+            <select
+                id="filter-pied"
+                class="form-control"
+                onchange="filterJoueurs()"
+                style="max-width:170px"
+            >
+                <option value="">🦶 Tous</option>
+                <option value="Droitier">Droitier</option>
+                <option value="Gauchier">Gauchier</option>
+                <option value="Les deux">Les deux</option>
+            </select>
+
+            <button onclick="loadJoueurs()" class="btn btn-secondary">
+                🔄
+            </button>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="text-center">ID</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Poste</th>
+                    <th class="text-center">N°</th>
+                    <th>Pied</th>
+                    <th>Nationalité</th>
+                    <th class="text-center">MJ</th>
+                    <th class="text-center">Buts</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="joueurs-tbody">
+                <tr>
+                    <td colspan="10" class="text-center">
+                        Veuillez sélectionner une équipe
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal d'ajout de joueur -->
+<div id="add-joueur-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">➕ Ajouter un joueur</h3>
+            <button class="modal-close" onclick="toggleModal('add-joueur-modal', false)">×</button>
+        </div>
+
+        <div class="modal-body">
+            <form id="joueur-form" onsubmit="event.preventDefault(); createJoueur();">
+                <div class="form-group">
+                    <label class="form-label">🏟️ Équipe *</label>
+                    <select id="joueur-equipe" class="form-control" required>
+                        <option value="">-- Sélectionner --</option>
+                        {% for equipe in equipes %}
+                        <option value="{{ equipe.id }}">{{ equipe.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">📛 Nom *</label>
+                    <input type="text" id="joueur-nom" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">👤 Prénom *</label>
+                    <input type="text" id="joueur-prenom" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">⚽ Poste *</label>
+                    <select id="joueur-poste" class="form-control" required>
+                        <option>Gardien</option>
+                        <option>Défenseur</option>
+                        <option>Milieu</option>
+                        <option selected>Attaquant</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">🔢 Numéro *</label>
+                    <input type="number" id="joueur-numero" class="form-control" min="1" max="99" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">👟 Pied fort</label>
+                    <select id="joueur-pied" class="form-control">
+                        <option value="Droitier">Droitier</option>
+                        <option value="Gauchier">Gauchier</option>
+                        <option value="Les deux">Les deux</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">🌍 Nationalité</label>
+                    <input type="text" id="joueur-nationalite" class="form-control" value="Maroc">
+                </div>
+            </form>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="toggleModal('add-joueur-modal', false)">
+                Annuler
+            </button>
+            <button class="btn btn-primary" onclick="createJoueur()">
+                ✅ Ajouter le joueur
+            </button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function filterJoueurs() {
+    const search = document.getElementById('search-joueur').value.toLowerCase();
+    const pied = document.getElementById('filter-pied').value;
+
+    document.querySelectorAll('#joueurs-tbody tr[data-nom]').forEach(row => {
+        const nom = row.dataset.nom;
+        const prenom = row.dataset.prenom;
+        const p = row.dataset.pied;
+
+        const okNom = nom.includes(search) || prenom.includes(search);
+        const okPied = pied === '' || p === pied;
+
+        row.style.display = (okNom && okPied) ? '' : 'none';
+    });
+}
+</script>
+{% endblock %}

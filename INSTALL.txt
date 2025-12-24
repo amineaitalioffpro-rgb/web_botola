@@ -1,0 +1,242 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║         ⚽ BOTOLA PRO - APPLICATION WEB DE GESTION                   ║
+║                                                                      ║
+║         Instructions d'Installation et de Lancement                 ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+📋 PRÉREQUIS
+════════════════════════════════════════════════════════════════════════
+
+1. Python 3.8 ou supérieur installé
+   Télécharger depuis: https://www.python.org/downloads/
+
+2. Le fichier main.py (fourni séparément)
+   ⚠️ IMPORTANT: Ce fichier doit être dans le même dossier que app.py
+
+
+🚀 LANCEMENT RAPIDE
+════════════════════════════════════════════════════════════════════════
+
+WINDOWS:
+--------
+1. Double-cliquez sur "run.bat"
+2. L'application se lancera automatiquement
+3. Ouvrez votre navigateur à: http://localhost:5000
+
+LINUX / MAC:
+------------
+1. Ouvrez un terminal dans ce dossier
+2. Exécutez: chmod +x run.sh
+3. Exécutez: ./run.sh
+4. Ouvrez votre navigateur à: http://localhost:5000
+
+
+📦 INSTALLATION MANUELLE
+════════════════════════════════════════════════════════════════════════
+
+1. Ouvrir un terminal/invite de commandes dans ce dossier
+
+2. Créer un environnement virtuel:
+   Windows: python -m venv venv
+   Linux/Mac: python3 -m venv venv
+
+3. Activer l'environnement virtuel:
+   Windows: venv\Scripts\activate
+   Linux/Mac: source venv/bin/activate
+
+4. Installer les dépendances:
+   pip install -r requirements.txt
+
+5. ⚠️ Vérifier la présence de main.py dans le dossier
+
+6. Lancer l'application:
+   python app.py
+
+7. Ouvrir le navigateur:
+   http://localhost:5000
+
+
+🎯 UTILISATION
+════════════════════════════════════════════════════════════════════════
+
+L'application dispose de 6 sections principales:
+
+1. 🏠 ACCUEIL
+   - Vue d'ensemble du championnat
+   - Statistiques globales
+   - Accès rapide aux fonctionnalités
+
+2. ⚽ ÉQUIPES
+   - Créer et gérer les équipes
+   - Consulter les statistiques
+   - Modifier ou supprimer
+
+3. 👤 JOUEURS
+   - Ajouter des joueurs par équipe
+   - Gérer les statistiques détaillées
+   - Effectuer des transferts
+
+4. 🎮 MATCHS
+   - Programmer des rencontres
+   - Démarrer et terminer les matchs
+   - Simuler automatiquement
+   - Saisir les scores
+
+5. 🏆 CLASSEMENT
+   - Consulter le classement en temps réel
+   - Visualiser les statistiques
+   - Suivre l'évolution
+
+6. 👔 STAFF
+   - Gérer les arbitres
+   - Ajouter des entraîneurs
+   - Définir les présidents
+
+
+🛠️ DÉPANNAGE
+════════════════════════════════════════════════════════════════════════
+
+PROBLÈME: "Module main not found"
+SOLUTION: Assurez-vous que main.py est dans le même dossier que app.py
+
+PROBLÈME: "Port 5000 already in use"
+SOLUTION: Modifiez le port dans app.py (dernière ligne)
+          app.run(debug=True, host='0.0.0.0', port=8000)
+
+PROBLÈME: Erreurs d'import
+SOLUTION: Réinstallez les dépendances
+          pip install --force-reinstall -r requirements.txt
+
+PROBLÈME: Base de données corrompue
+SOLUTION: Supprimez botola_pro.db et relancez l'application
+
+
+📁 STRUCTURE DU PROJET
+════════════════════════════════════════════════════════════════════════
+
+botola_web/
+├── app.py                  ← Application principale
+├── main.py                 ← ⚠️ À FOURNIR (logique métier)
+├── database.py             ← Gestion BD
+├── models.py               ← Modèles
+├── requirements.txt        ← Dépendances
+├── README.md              ← Documentation complète
+│
+├── static/
+│   ├── css/
+│   │   └── style.css      ← Design mauve
+│   ├── js/
+│   │   └── main.js        ← JavaScript
+│   └── images/
+│       └── logo.png       ← Logo (optionnel)
+│
+└── templates/
+    ├── base.html          ← Template de base
+    ├── index.html         ← Accueil
+    ├── equipes.html       ← Équipes
+    ├── joueurs.html       ← Joueurs
+    ├── matchs.html        ← Matchs
+    ├── classement.html    ← Classement
+    └── staff.html         ← Staff
+
+
+📊 FONCTIONNALITÉS COMPLÈTES
+════════════════════════════════════════════════════════════════════════
+
+✅ Gestion complète des équipes (CRUD)
+✅ Gestion des joueurs avec statistiques détaillées
+✅ Programmation et gestion des matchs
+✅ Simulation automatique de matchs
+✅ Classement en temps réel
+✅ Gestion des arbitres avec stats
+✅ Gestion des entraîneurs et présidents
+✅ Système de transferts
+✅ API REST complète
+✅ Interface responsive (mobile-friendly)
+✅ Design moderne et élégant (thème mauve)
+✅ Notifications en temps réel
+✅ Modals pour actions importantes
+✅ Animations fluides
+
+
+🎨 DESIGN
+════════════════════════════════════════════════════════════════════════
+
+- Thème mauve élégant inspiré d'Arcane
+- Dégradés violets et roses
+- Effets de néon et lumière
+- Interface moderne et professionnelle
+- Responsive (desktop, tablette, mobile)
+- Animations fluides
+
+
+📝 NOTES IMPORTANTES
+════════════════════════════════════════════════════════════════════════
+
+1. Le fichier main.py est OBLIGATOIRE et doit contenir:
+   - Classes: Equipe, Joueur (Gardien, Defenseur, Milieu, Attaquant),
+     Arbitre, Entraineur, President, Match, Championnat
+   - Fonctions: load_equipes, save_equipe, get_equipe_by_id, etc.
+
+2. La base de données SQLite est créée automatiquement au premier
+   lancement dans le fichier botola_pro.db
+
+3. Des données d'exemple sont créées automatiquement si la base
+   est vide (fonction seed_if_empty dans main.py)
+
+4. L'application démarre en mode debug par défaut
+   (rechargement automatique des modifications)
+
+
+🌐 ACCÈS À L'APPLICATION
+════════════════════════════════════════════════════════════════════════
+
+Une fois lancée, l'application est accessible via:
+
+- Local: http://localhost:5000
+- Réseau: http://[votre-ip]:5000
+
+Pour arrêter l'application:
+- Appuyez sur Ctrl+C dans le terminal
+
+
+💡 ASTUCES
+════════════════════════════════════════════════════════════════════════
+
+1. Créez d'abord plusieurs équipes avant d'ajouter des joueurs
+
+2. Utilisez la simulation de matchs pour générer rapidement
+   des résultats et tester le classement
+
+3. Les statistiques des équipes se mettent à jour automatiquement
+   après chaque match terminé
+
+4. Vous pouvez remettre à zéro les stats d'une équipe sans
+   la supprimer
+
+5. Le classement se met à jour en temps réel selon les résultats
+
+
+📞 SUPPORT
+════════════════════════════════════════════════════════════════════════
+
+Pour toute question ou problème:
+
+1. Consultez d'abord le fichier README.md (documentation complète)
+2. Vérifiez la section dépannage ci-dessus
+3. Consultez les logs dans le terminal
+
+
+📄 LICENSE
+════════════════════════════════════════════════════════════════════════
+
+MIT License - Libre d'utilisation et de modification
+
+
+════════════════════════════════════════════════════════════════════════
+⚽ BOTOLA PRO WEB - Version 1.0 - Édition Mauve - © 2024
+════════════════════════════════════════════════════════════════════════
+
+Bon développement et bon championnat ! ⚽🏆

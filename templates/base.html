@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Botola Pro - Gestion du Championnat Marocain{% endblock %}</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{{ url_for('index') }}" class="navbar-brand">
+                ⚽ BOTOLA PRO
+            </a>
+            
+            <ul class="navbar-menu">
+                <li>
+                    <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">
+                        🏠 Accueil
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('equipes') }}" class="{% if request.endpoint == 'equipes' %}active{% endif %}">
+                        ⚽ Équipes
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('joueurs') }}" class="{% if request.endpoint == 'joueurs' %}active{% endif %}">
+                        👤 Joueurs
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('matchs') }}" class="{% if request.endpoint == 'matchs' %}active{% endif %}">
+                        🎮 Matchs
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('classement') }}" class="{% if request.endpoint == 'classement' %}active{% endif %}">
+                        🏆 Classement
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('staff') }}" class="{% if request.endpoint == 'staff' %}active{% endif %}">
+                        👔 Staff
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Contenu principal -->
+    <main class="main-container">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

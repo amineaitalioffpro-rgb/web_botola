@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Gestion des Équipes - Botola Pro{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">⚽ Gestion des Équipes</h1>
+
+<!-- Création d'une équipe -->
+<div class="card mb-4">
+    <h2 class="section-title">➕ Créer une nouvelle équipe</h2>
+
+    <form id="equipe-form" onsubmit="event.preventDefault(); createEquipe();">
+        <div class="form-group">
+            <label for="equipe-nom" class="form-label">📛 Nom de l'équipe *</label>
+            <input
+                type="text"
+                id="equipe-nom"
+                class="form-control"
+                placeholder="Ex : Wydad Casablanca"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="equipe-ville" class="form-label">🏙️ Ville *</label>
+            <input
+                type="text"
+                id="equipe-ville"
+                class="form-control"
+                placeholder="Ex : Casablanca"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            ✅ Créer l'équipe
+        </button>
+    </form>
+</div>
+
+<!-- Liste des équipes -->
+<div class="card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title mb-0">📋 Liste des équipes</h2>
+        <button class="btn btn-secondary" onclick="loadEquipes()">
+            🔄 Rafraîchir
+        </button>
+    </div>
+
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="text-center">ID</th>
+                    <th>Nom</th>
+                    <th>Ville</th>
+                    <th class="text-center">MJ</th>
+                    <th class="text-center">V</th>
+                    <th class="text-center">N</th>
+                    <th class="text-center">D</th>
+                    <th class="text-center">BP</th>
+                    <th class="text-center">BC</th>
+                    <th class="text-center">Pts</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="equipes-tbody">
+                {% for equipe in equipes %}
+                <tr>
+                    <td class="text-center">{{ equipe.id }}</td>
+                    <td><strong>{{ equipe.nom }}</strong></td>
+                    <td>{{ equipe.ville }}</td>
+                    <td class="text-center">{{ equipe.matchs_joues }}</td>
+                    <td class="text-center">{{ equipe.victoires }}</td>
+                    <td class="text-center">{{ equipe.nuls }}</td>
+                    <td class="text-center">{{ equipe.defaites }}</td>
+                    <td class="text-center">{{ equipe.buts_marques }}</td>
+                    <td class="text-center">{{ equipe.buts_encaisses }}</td>
+                    <td class="text-center">
+                        <strong>{{ equipe.points }}</strong>
+                    </td>
+                    <td>
+                        <div class="btn-group">
+                            <button
+                                class="btn btn-sm btn-primary"
+                                onclick="editEquipe({{ equipe.id }})"
+                            >
+                                ✏️ Modifier
+                            </button>
+                            <button
+                                class="btn btn-sm btn-danger"
+                                onclick="deleteEquipe({{ equipe.id }})"
+                            >
+                                🗑️
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="11" class="text-center">
+                        Aucune équipe enregistrée
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal de modification -->
+<div id="edit-equipe-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">✏️ Modifier une équipe</h3>
+            <button
+                class="modal-close"
+                onclick="toggleModal('edit-equipe-modal', false)"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <input type="hidden" id="edit-equipe-id">
+
+            <div class="form-group">
+                <label for="edit-equipe-nom" class="form-label">
+                    📛 Nom de l'équipe
+                </label>
+                <input
+                    type="text"
+                    id="edit-equipe-nom"
+                    class="form-control"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="edit-equipe-ville" class="form-label">
+                    🏙️ Ville
+                </label>
+                <input
+                    type="text"
+                    id="edit-equipe-ville"
+                    class="form-control"
+                    required
+                >
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button
+                class="btn btn-secondary btn-cancel"
+                onclick="toggleModal('edit-equipe-modal', false)"
+            >
+                Annuler
+            </button>
+            <button
+                class="btn btn-primary"
+                onclick="updateEquipe()"
+            >
+                💾 Enregistrer
+            </button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        loadEquipes();
+    });
+</script>
+{% endblock %}

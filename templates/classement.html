@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Classement - Botola Pro{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">🏆 Classement Général de la Botola Pro</h1>
+
+<div class="card">
+
+    <!-- En-tête -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title mb-0">🏅 Classement 2024/2025</h2>
+        <button class="btn btn-primary" onclick="location.reload()">
+            🔄 Rafraîchir
+        </button>
+    </div>
+
+    <!-- Tableau -->
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="text-center">🏅</th>
+                    <th>⚽ Équipe</th>
+                    <th class="text-center">Pts</th>
+                    <th class="text-center">J</th>
+                    <th class="text-center">G</th>
+                    <th class="text-center">N</th>
+                    <th class="text-center">P</th>
+                    <th class="text-center">BP</th>
+                    <th class="text-center">BC</th>
+                    <th class="text-center">Diff</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for equipe in equipes %}
+                {% set diff = equipe.buts_marques - equipe.buts_encaisses %}
+                <tr {% if loop.index <= 3 %}style="background: rgba(139,44,255,0.05);"{% endif %}>
+
+                    <!-- Rang -->
+                    <td class="text-center">
+                        <strong style="
+                            font-size: 1.2rem;
+                            {% if loop.index == 1 %}color:#FFD700;{% elif loop.index == 2 %}color:#C0C0C0;{% elif loop.index == 3 %}color:#CD7F32;{% endif %}
+                        ">
+                            {{ loop.index }}
+                        </strong>
+                    </td>
+
+                    <!-- Équipe -->
+                    <td>
+                        <strong>{{ equipe.nom }}</strong><br>
+                        <small style="color: var(--text-muted);">{{ equipe.ville }}</small>
+                    </td>
+
+                    <!-- Stats -->
+                    <td class="text-center">
+                        <strong style="color: var(--primary-purple-light); font-size:1.1rem;">
+                            {{ equipe.points }}
+                        </strong>
+                    </td>
+                    <td class="text-center">{{ equipe.matchs_joues }}</td>
+                    <td class="text-center" style="color:#00D9A3;">{{ equipe.victoires }}</td>
+                    <td class="text-center" style="color:#FFB800;">{{ equipe.nuls }}</td>
+                    <td class="text-center" style="color:#FF0844;">{{ equipe.defaites }}</td>
+                    <td class="text-center">{{ equipe.buts_marques }}</td>
+                    <td class="text-center">{{ equipe.buts_encaisses }}</td>
+
+                    <!-- Différence -->
+                    <td class="text-center">
+                        <strong style="
+                            {% if diff > 0 %}color:#00D9A3;
+                            {% elif diff < 0 %}color:#FF0844;
+                            {% else %}color:var(--text-muted);
+                            {% endif %}
+                        ">
+                            {% if diff > 0 %}+{% endif %}{{ diff }}
+                        </strong>
+                    </td>
+
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="10" class="text-center">
+                        Aucune équipe enregistrée
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Légende -->
+    {% if equipes %}
+    <div style="
+        margin-top:2rem;
+        padding:1.5rem;
+        background:rgba(139,44,255,0.05);
+        border:1px solid rgba(139,44,255,0.2);
+        border-radius:var(--radius-md);
+    ">
+        <h3 style="color:var(--primary-purple-light); margin-bottom:1rem;">
+            📊 Légende
+        </h3>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem;">
+            <div>
+                <strong>J</strong> : Matchs joués<br>
+                <strong>G</strong> : Victoires<br>
+                <strong>N</strong> : Matchs nuls
+            </div>
+            <div>
+                <strong>P</strong> : Défaites<br>
+                <strong>BP</strong> : Buts pour<br>
+                <strong>BC</strong> : Buts contre
+            </div>
+            <div>
+                <strong>Diff</strong> : Différence de buts<br>
+                <strong>Points</strong> : 3 victoire / 1 nul
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Statistiques globales -->
+{% if equipes %}
+<div class="cards-grid" style="margin-top:2rem;">
+
+    <div class="stat-card">
+        <div class="stat-icon">👑</div>
+        <div class="stat-value">{{ equipes[0].nom }}</div>
+        <div class="stat-label">Leader du championnat</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⚽</div>
+        <div class="stat-value">
+            {{ equipes | sum(attribute='buts_marques') }}
+        </div>
+        <div class="stat-label">Buts marqués</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🎮</div>
+        <div class="stat-value">
+            {{ (equipes | sum(attribute='matchs_joues')) // 2 }}
+        </div>
+        <div class="stat-label">Matchs joués</div>
+    </div>
+
+</div>
+{% endif %}
+
+{% endblock %}

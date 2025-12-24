@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Gestion du Staff - Botola Pro{% endblock %}
+
+{% block content %}
+<h1 class="page-title">👔 Gestion du Staff</h1>
+
+<div class="cards-grid">
+    <!-- Gestion des Arbitres -->
+    <div class="card">
+        <h2 class="section-title">👨‍⚖️ Arbitres</h2>
+        
+        <form id="arbitre-form" onsubmit="event.preventDefault(); createArbitre();" class="mb-3">
+            <div class="form-group">
+                <label for="arbitre-nom" class="form-label">Nom *</label>
+                <input type="text" id="arbitre-nom" class="form-control" placeholder="Ex: Benouza" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="arbitre-prenom" class="form-label">Prénom *</label>
+                <input type="text" id="arbitre-prenom" class="form-control" placeholder="Ex: Redouane" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="arbitre-categorie" class="form-label">Catégorie</label>
+                <select id="arbitre-categorie" class="form-control">
+                    <option value="International">International</option>
+                    <option value="National" selected>National</option>
+                    <option value="Régional">Régional</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-sm">
+                ➕ Ajouter
+            </button>
+        </form>
+    </div>
+    
+    <!-- Gestion des Entraîneurs -->
+    <div class="card">
+        <h2 class="section-title">👨‍🏫 Entraîneurs</h2>
+        
+        <form id="entraineur-form" onsubmit="event.preventDefault(); createEntraineur();" class="mb-3">
+            <div class="form-group">
+                <label for="entraineur-equipe" class="form-label">Équipe *</label>
+                <select id="entraineur-equipe" class="form-control" required>
+                    <option value="">-- Sélectionner --</option>
+                    {% for equipe in equipes %}
+                    <option value="{{ equipe.id }}">{{ equipe.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="entraineur-nom" class="form-label">Nom *</label>
+                <input type="text" id="entraineur-nom" class="form-control" placeholder="Ex: Aguirre" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="entraineur-prenom" class="form-label">Prénom *</label>
+                <input type="text" id="entraineur-prenom" class="form-control" placeholder="Ex: Javier" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-sm">
+                ➕ Ajouter
+            </button>
+        </form>
+    </div>
+    
+    <!-- Gestion des Présidents -->
+    <div class="card">
+        <h2 class="section-title">👔 Présidents</h2>
+        
+        <form id="president-form" onsubmit="event.preventDefault(); createPresident();" class="mb-3">
+            <div class="form-group">
+                <label for="president-equipe" class="form-label">Équipe *</label>
+                <select id="president-equipe" class="form-control" required>
+                    <option value="">-- Sélectionner --</option>
+                    {% for equipe in equipes %}
+                    <option value="{{ equipe.id }}">{{ equipe.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="president-nom" class="form-label">Nom *</label>
+                <input type="text" id="president-nom" class="form-control" placeholder="Ex: Laftit" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="president-prenom" class="form-label">Prénom *</label>
+                <input type="text" id="president-prenom" class="form-control" placeholder="Ex: Mohamed" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="president-budget" class="form-label">💰 Budget (MAD)</label>
+                <input type="number" id="president-budget" class="form-control" placeholder="50000000" value="50000000">
+            </div>
+            
+            <div class="form-group">
+                <label for="president-objectif" class="form-label">🎯 Objectif</label>
+                <input type="text" id="president-objectif" class="form-control" placeholder="Ex: Gagner la Botola" value="Gagner la Botola">
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-sm">
+                ➕ Ajouter
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Liste des Arbitres -->
+<div class="card mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title mb-0">📋 Liste des Arbitres</h2>
+        <button onclick="loadArbitres()" class="btn btn-secondary">
+            🔄 Rafraîchir
+        </button>
+    </div>
+    
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="text-center">ID</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Catégorie</th>
+                    <th class="text-center">Matchs</th>
+                    <th class="text-center">🟨 Jaunes</th>
+                    <th class="text-center">🟥 Rouges</th>
+                    <th class="text-center">⚽ Penalties</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="arbitres-tbody">
+                {% for arbitre in arbitres %}
+                <tr>
+                    <td class="text-center">{{ arbitre.id }}</td>
+                    <td><strong>{{ arbitre.nom }}</strong></td>
+                    <td>{{ arbitre.prenom }}</td>
+                    <td><span class="badge badge-purple">{{ arbitre.categorie }}</span></td>
+                    <td class="text-center">{{ arbitre.nb_matchs_arbitres }}</td>
+                    <td class="text-center">{{ arbitre.cartons_jaunes }}</td>
+                    <td class="text-center">{{ arbitre.cartons_rouges }}</td>
+                    <td class="text-center">{{ arbitre.penalties_siffles }}</td>
+                    <td>
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-secondary" onclick="incrementArbitreStat({{ arbitre.id }}, 'cartons_jaunes')" title="Ajouter carton jaune">🟨</button>
+                            <button class="btn btn-sm btn-secondary" onclick="incrementArbitreStat({{ arbitre.id }}, 'cartons_rouges')" title="Ajouter carton rouge">🟥</button>
+                            <button class="btn btn-sm btn-secondary" onclick="incrementArbitreStat({{ arbitre.id }}, 'penalties_siffles')" title="Ajouter penalty">⚽</button>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" class="text-center">Aucun arbitre enregistré</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Staff par Équipe -->
+<div class="card mt-4">
+    <h2 class="section-title">🏟️ Consulter le Staff d'une Équipe</h2>
+    
+    <div class="d-flex gap-2 mb-3">
+        <select id="staff-equipe" class="form-control" style="flex: 1;">
+            <option value="">-- Sélectionner une équipe --</option>
+            {% for equipe in equipes %}
+            <option value="{{ equipe.id }}">{{ equipe.nom }}</option>
+            {% endfor %}
+        </select>
+        
+        <button onclick="showStaffByEquipe()" class="btn btn-primary">
+            📋 Afficher
+        </button>
+    </div>
+    
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Rôle</th>
+                    <th>Informations</th>
+                </tr>
+            </thead>
+            <tbody id="staff-equipe-tbody">
+                <tr>
+                    <td colspan="2" class="text-center">Veuillez sélectionner une équipe</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Charger les arbitres au chargement de la page
+    document.addEventListener('DOMContentLoaded', function() {
+        loadArbitres();
+    });
+</script>
+{% endblock %}
