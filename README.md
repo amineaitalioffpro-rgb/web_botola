@@ -268,10 +268,10 @@ Un bug, une idée, une question ? [Ouvrez une issue](https://github.com/amine-La
 <table>
   <tr>
     <td width="440">
-      <a href="https://amine-aitali-5752.netlify.app/"><img src="docs/auteur.svg" alt="Carte de l'auteur : Amine Ait Ali, Data & AI Engineer, numéro 10" width="420"></a>
+      <a href="https://amine-aitali-5752.netlify.app/"><img src="docs/auteur.svg" alt="Carte de l'auteur : Amine Ait Ali, Data & AI Engineer, numéro 37" width="420"></a>
     </td>
     <td>
-      <b>Le numéro 10 du projet</b><br>
+      <b>Le numéro 37 du projet</b><br>
       Conçu et développé avec ❤️ par <b>Amine Ait Ali</b>.<br><br>
       <a href="https://github.com/amine-LabsCraft"><img src="https://img.shields.io/badge/GitHub-amine--LabsCraft-1A0B2E?style=for-the-badge&logo=github&logoColor=white" alt="GitHub : amine-LabsCraft"></a><br>
       <a href="https://amine-aitali-5752.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-Voir_le_site-8B2CFF?style=for-the-badge&logo=netlify&logoColor=white" alt="Portfolio : voir le site"></a><br>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" role="img" aria-labelledby="titre desc">
   <title id="titre">Carte de l'auteur : Amine Ait Ali</title>
-  <desc id="desc">Carte de joueur au nom d'Amine Ait Ali, Data &amp; AI Engineer, avec un maillot numéro 10 et un carton vert pour la licence MIT.</desc>
+  <desc id="desc">Carte de joueur au nom d'Amine Ait Ali, Data &amp; AI Engineer, avec un maillot numéro 37 et un carton vert pour la licence MIT.</desc>
   <defs>
     <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#2D1B4E"/>
@@ -38,7 +38,7 @@
     <rect width="420" height="250" fill="url(#fond)"/>
 
     <path d="M62 62L88 50Q104 66 120 50L146 62L166 92L146 104L138 94V160H70V94L62 104L42 92Z" fill="url(#maillot)" stroke="#E9DDFF" stroke-width="2.5" stroke-linejoin="round"/>
-    <text x="104" y="129" text-anchor="middle" font-size="42" font-weight="800" fill="#F8F9FA">10</text>
+    <text x="104" y="129" text-anchor="middle" font-size="42" font-weight="800" fill="#F8F9FA">37</text>
 
     <text x="192" y="78" font-size="16" fill="#E879F9">Auteur du projet</text>
     <text x="192" y="112" font-size="29" font-weight="800" fill="#F8F9FA">Amine Ait Ali</text>
