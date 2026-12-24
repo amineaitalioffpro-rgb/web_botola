@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="titre desc">
+  <title id="titre">Botola Pro</title>
+  <desc id="desc">Tableau tactique animé : le ballon circule entre six joueurs et finit au fond du but.</desc>
+  <defs>
+    <linearGradient id="nuit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F0420"/>
+      <stop offset="0.55" stop-color="#1A0B2E"/>
+      <stop offset="1" stop-color="#2D1B4E"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B565FF"/>
+      <stop offset="1" stop-color="#E879F9"/>
+    </linearGradient>
+    <clipPath id="cadre"><rect width="1200" height="360" rx="20"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+    .ligne { fill: none; stroke: #B565FF; stroke-opacity: .55; stroke-width: 2; }
+    .passe { fill: none; stroke: #22D3EE; stroke-opacity: .45; stroke-width: 2; stroke-dasharray: 6 8; animation: defile 1.2s linear infinite; }
+    .joueur { fill: #8B2CFF; stroke: #E9DDFF; stroke-width: 2.5; }
+    .ballon { transform: translate(1147px, 180px); animation: action 9s ease-in-out infinite; }
+    .filet { fill: #E879F9; fill-opacity: .2; stroke: #E879F9; stroke-width: 2.5; animation: filet 9s linear infinite; }
+    .but { opacity: 1; animation: but 9s linear infinite; }
+    @keyframes defile { to { stroke-dashoffset: -14; } }
+    @keyframes action {
+      0%, 4%    { transform: translate(650px, 180px); }
+      12%, 15%  { transform: translate(740px, 100px); }
+      24%, 27%  { transform: translate(800px, 250px); }
+      36%, 39%  { transform: translate(920px, 130px); }
+      47%, 50%  { transform: translate(1010px, 240px); }
+      56%, 59%  { transform: translate(1050px, 150px); }
+      64%, 100% { transform: translate(1147px, 180px); }
+    }
+    @keyframes filet {
+      0%, 63%   { fill-opacity: .2; }
+      66%, 72%  { fill-opacity: 1; }
+      78%, 100% { fill-opacity: .2; }
+    }
+    @keyframes but {
+      0%, 63%  { opacity: 0; }
+      67%, 94% { opacity: 1; }
+      100%     { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .passe, .ballon, .filet, .but { animation: none; }
+    }
+  </style>
+
+  <g clip-path="url(#cadre)">
+    <rect width="1200" height="360" fill="url(#nuit)"/>
+
+    <text x="60" y="150" font-size="76" font-weight="800" fill="url(#neon)" textLength="440" lengthAdjust="spacingAndGlyphs">BOTOLA PRO</text>
+    <text x="62" y="200" font-size="25" fill="#E9DDFF">Gérez tout le championnat marocain,</text>
+    <text x="62" y="234" font-size="25" fill="#E9DDFF">du mercato au coup de sifflet final.</text>
+
+    <rect class="ligne" x="600" y="50" width="540" height="260" rx="4"/>
+    <path class="ligne" d="M870 50V310M600 110H680V250H600M1140 110H1060V250H1140"/>
+    <circle class="ligne" cx="870" cy="180" r="42"/>
+    <rect class="filet" x="1140" y="150" width="18" height="60"/>
+
+    <path class="passe" d="M650 180L740 100L800 250L920 130L1010 240L1050 150L1147 180"/>
+    <circle class="joueur" cx="650" cy="180" r="12"/>
+    <circle class="joueur" cx="740" cy="100" r="12"/>
+    <circle class="joueur" cx="800" cy="250" r="12"/>
+    <circle class="joueur" cx="920" cy="130" r="12"/>
+    <circle class="joueur" cx="1010" cy="240" r="12"/>
+    <circle class="joueur" cx="1050" cy="150" r="12"/>
+
+    <g class="ballon">
+      <circle r="9" fill="#F8F9FA" stroke="#0F0420" stroke-width="1.5"/>
+      <path d="M0 -4L3.8 -1.2L2.4 3.2H-2.4L-3.8 -1.2Z" fill="#0F0420"/>
+    </g>
+
+    <text class="but" x="870" y="345" text-anchor="middle" font-size="24" font-weight="800" fill="#E879F9">BUUUT !</text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" role="img" aria-labelledby="titre desc">
+  <title id="titre">Carte de l'auteur : Amine Ait Ali</title>
+  <desc id="desc">Carte de joueur au nom d'Amine Ait Ali, Data &amp; AI Engineer, avec un maillot numéro 10 et un carton vert pour la licence MIT.</desc>
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2D1B4E"/>
+      <stop offset="1" stop-color="#0F0420"/>
+    </linearGradient>
+    <linearGradient id="maillot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B565FF"/>
+      <stop offset="1" stop-color="#6B1BDD"/>
+    </linearGradient>
+    <linearGradient id="reflet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="carte"><rect x="2" y="2" width="416" height="246" rx="18"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+    .reflet { transform: translateX(-160px) skewX(-18deg); animation: reflet 6s ease-in-out infinite; }
+    .carton { transform-box: fill-box; transform-origin: 50% 100%; animation: carton 6s ease-in-out infinite; }
+    @keyframes reflet {
+      0%, 35%   { transform: translateX(-160px) skewX(-18deg); }
+      65%, 100% { transform: translateX(560px) skewX(-18deg); }
+    }
+    @keyframes carton {
+      0%, 66%, 90%, 100% { transform: rotate(0deg); }
+      72%, 84%           { transform: translateY(-5px) rotate(-10deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reflet, .carton { animation: none; }
+    }
+  </style>
+
+  <g clip-path="url(#carte)">
+    <rect width="420" height="250" fill="url(#fond)"/>
+
+    <path d="M62 62L88 50Q104 66 120 50L146 62L166 92L146 104L138 94V160H70V94L62 104L42 92Z" fill="url(#maillot)" stroke="#E9DDFF" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="104" y="129" text-anchor="middle" font-size="42" font-weight="800" fill="#F8F9FA">10</text>
+
+    <text x="192" y="78" font-size="16" fill="#E879F9">Auteur du projet</text>
+    <text x="192" y="112" font-size="29" font-weight="800" fill="#F8F9FA">Amine Ait Ali</text>
+    <text x="192" y="140" font-size="17" fill="#E9DDFF">Data &amp; AI Engineer</text>
+
+    <path d="M32 184H388" stroke="#B565FF" stroke-opacity=".4"/>
+    <rect class="carton" x="42" y="198" width="22" height="31" rx="3" fill="#22C55E"/>
+    <text x="80" y="220" font-size="17" fill="#F8F9FA">Carton vert : licence MIT</text>
+
+    <rect class="reflet" y="-10" width="110" height="270" fill="url(#reflet)"/>
+  </g>
+  <rect x="2" y="2" width="416" height="246" rx="18" fill="none" stroke="#8B2CFF" stroke-width="3"/>
+</svg>
